@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Demonstração: página de qualificação de leads para corretores — o cliente responde e chega formatado no WhatsApp.">
+<meta property="og:title" content="Demo — Qualificação de leads para corretores">
+<meta property="og:description" content="Compra ou aluguel, bairro, faixa de valor e entrada: o lead chega pronto no seu WhatsApp, mesmo fora do horário.">
+<meta property="og:type" content="website">
+<title>Demo — Qualificação de leads para corretores</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Arial,sans-serif;background:#0b1220;color:#f3f6fb}
+main{max-width:560px;margin:auto;padding:22px 18px 48px}
+.demo{background:#f59e0b;color:#111;font-weight:800;text-align:center;padding:9px 12px;border-radius:10px;font-size:14px}
+h1{font-size:32px;line-height:1.12;margin:20px 0 8px}
+.sub{color:#c7d2e4;line-height:1.55;margin:0 0 18px}
+.card{background:#131c30;border:1px solid #243453;border-radius:16px;padding:18px;margin:14px 0}
+.step{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8fb3ff;font-weight:800;margin-bottom:8px}
+.q{font-size:19px;font-weight:800;margin:0 0 12px}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;border:1.5px solid #33497a;background:#0f1830;color:#f3f6fb;border-radius:12px;padding:15px 14px;font-size:16px;font-weight:650;text-align:left;cursor:pointer;width:100%}
+.opt.sel{border-color:#22c55e;background:#0d2b1a}
+input{width:100%;padding:15px 14px;border-radius:12px;border:1.5px solid #33497a;background:#0f1830;color:#fff;font-size:16px}
+.cta{display:block;width:100%;border:0;background:#22c55e;color:#062b12;text-align:center;font-weight:900;font-size:18px;padding:17px;border-radius:14px;cursor:pointer;margin-top:16px}
+.cta:disabled{background:#334155;color:#94a3b8;cursor:not-allowed}
+.preview{background:#0a2e1c;border:1px solid #14532d;border-radius:14px;padding:16px;white-space:pre-wrap;line-height:1.55;font-size:15px;display:none}
+.note{color:#9fb0ca;font-size:13.5px;line-height:1.55}
+ul{margin:8px 0;padding-left:20px}li{margin:7px 0;color:#e6edf8;line-height:1.45}
+.price{font-size:22px;font-weight:900}.price small{font-size:14px;color:#c7d2e4;font-weight:650}
+footer{color:#7d8dab;font-size:13px;text-align:center;line-height:1.55;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<div class="demo">DEMONSTRAÇÃO — imobiliária fictícia, nenhum dado é enviado</div>
+<h1>Lead de imóvel que chama à noite não pode esperar até amanhã.</h1>
+<p class="sub">Teste como o seu cliente responde: em menos de 1 minuto ele diz o que procura — e chega no seu WhatsApp já qualificado, pronto pra você só mandar as opções.</p>
+
+<div class="card" id="quiz">
+  <div class="step" id="stepLabel">Pergunta 1 de 5</div>
+  <p class="q" id="qText"></p>
+  <div class="opts" id="opts"></div>
+  <div id="nameWrap" style="display:none">
+    <input id="nameInput" type="text" placeholder="Seu nome (ex.: Maria)" autocomplete="name">
+  </div>
+  <button class="cta" id="nextBtn" disabled>Continuar</button>
+  <p class="note" style="margin:12px 0 0">Sem cadastro, sem senha. Na versão real, o botão final abre o WhatsApp do corretor com a mensagem já montada.</p>
+</div>
+
+<div class="card">
+  <div class="step">É assim que chega no WhatsApp do corretor</div>
+  <div class="preview" id="preview"></div>
+  <p class="note" id="previewHint">Responda as 5 perguntas acima e veja a mensagem pronta aqui — igualzinha à que o corretor recebe, inclusive às 23h de um domingo.</p>
+</div>
+
+<div class="card">
+  <div class="step">O que vem junto</div>
+  <ul>
+    <li>Página de qualificação com o nome e a identidade do corretor/imobiliária</li>
+    <li>Lead formatado no WhatsApp: compra/aluguel, bairro, faixa, entrada e prazo</li>
+    <li>Respostas rápidas e catálogo no WhatsApp Business</li>
+    <li>Planilha de leads pra nenhum contato se perder</li>
+  </ul>
+  <p class="price">R$ 797 <small>implantação (metade só na entrega) + R$ 97/mês de suporte</small></p>
+  <p class="note">Transparência: isto não é robô da API oficial do WhatsApp. Se um dia quiser a API oficial, o custo da Meta é do cliente e é dito antes, sem surpresa.</p>
+</div>
+
+<footer>Demonstração feita para corretores e imobiliárias pequenas de Contagem, Betim e BH.<br>Nenhum dado digitado aqui sai do seu celular.</footer>
+</main>
+<script>
+const steps=[
+ {q:"Você quer comprar ou alugar?",key:"tipo",opts:["Comprar","Alugar"]},
+ {q:"Em qual região você procura?",key:"bairro",opts:["Contagem — Eldorado / Centro","Contagem — Industrial / Riacho","Betim","Belo Horizonte","Outro bairro (digo no WhatsApp)"]},
+ {q:"Qual faixa de valor cabe pra você?",key:"faixa",opts:["Até R$ 200 mil","R$ 200–350 mil","R$ 350–500 mil","Acima de R$ 500 mil","Aluguel até R$ 1.500/mês","Aluguel acima de R$ 1.500/mês"]},
+ {q:"Quanto você tem de entrada (ou garantia)?",key:"entrada",opts:["Até R$ 20 mil","R$ 20–50 mil","Mais de R$ 50 mil","Uso FGTS","Ainda juntando / fiador"]},
+ {q:"Pra quando você quer mudar?",key:"prazo",opts:["O quanto antes","Em até 3 meses","Em até 6 meses","Só pesquisando por enquanto"]}
+];
+let i=0;const ans={};
+const qText=document.getElementById('qText'),optsEl=document.getElementById('opts'),
+stepLabel=document.getElementById('stepLabel'),nextBtn=document.getElementById('nextBtn'),
+nameWrap=document.getElementById('nameWrap'),nameInput=document.getElementById('nameInput'),
+preview=document.getElementById('preview'),previewHint=document.getElementById('previewHint');
+function render(){
+  if(i<steps.length){
+    stepLabel.textContent="Pergunta "+(i+1)+" de "+(steps.length+1);
+    qText.textContent=steps[i].q;optsEl.innerHTML="";nameWrap.style.display="none";
+    steps[i].opts.forEach(o=>{
+      const b=document.createElement('button');b.className="opt"+(ans[steps[i].key]===o?" sel":"");
+      b.textContent=o;b.onclick=()=>{ans[steps[i].key]=o;render();};
+      optsEl.appendChild(b);
+    });
+    nextBtn.textContent=i===steps.length-1?"Continuar":"Continuar";
+    nextBtn.disabled=!ans[steps[i].key];
+  }else{
+    stepLabel.textContent="Última pergunta";
+    qText.textContent="Como posso te chamar?";
+    optsEl.innerHTML="";nameWrap.style.display="block";
+    nextBtn.textContent="Ver como chega no WhatsApp";
+    nextBtn.disabled=nameInput.value.trim().length<2;
+    nameInput.focus();
+  }
+}
+nameInput.addEventListener('input',()=>{nextBtn.disabled=nameInput.value.trim().length<2;});
+nextBtn.onclick=()=>{
+  if(i<steps.length){i++;render();return;}
+  const nome=nameInput.value.trim();
+  preview.textContent="Olá! Sou "+nome+" e vim pela página de vocês. 🏠\n"+
+    "• Quero: "+ans.tipo+"\n• Região: "+ans.bairro+"\n• Faixa: "+ans.faixa+
+    "\n• Entrada/garantia: "+ans.entrada+"\n• Prazo: "+ans.prazo+
+    "\nPode me mandar as opções que combinam?";
+  preview.style.display="block";previewHint.style.display="none";
+  preview.scrollIntoView({behavior:"smooth",block:"center"});
+  nextBtn.textContent="Refazer a demonstração";nextBtn.disabled=false;
+  nextBtn.onclick=()=>location.reload();
+};
+render();
+</script>
+</body>
+</html>
