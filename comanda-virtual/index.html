@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comanda Virtual</title>
+<style>body{font-family:system-ui;margin:0;background:#111;color:#fff}main{max-width:520px;margin:auto;padding:16px}h1{font-size:28px}.card{background:#1e1e1e;border-radius:16px;padding:16px;margin:12px 0}button{background:#ffb300;border:0;border-radius:12px;padding:14px;font-weight:700;width:100%;margin:6px 0;font-size:16px}button.alt{background:#333;color:#fff}input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #444;background:#222;color:#fff;box-sizing:border-box;margin:6px 0;font-size:16px}.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #333}.total{font-size:26px;font-weight:800;color:#ffb300}nav{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px}nav button{padding:10px 2px;font-size:13px}img{background:#fff;padding:10px;border-radius:12px;display:block;margin:auto}.hide{display:none}</style></head>
+<body><main><h1>🍻 Comanda Virtual</h1><p>Protótipo: QR na entrada abre a comanda do cliente.</p>
+<nav><button onclick="show('entrada')">Entrada</button><button onclick="show('cliente')">Cliente</button><button onclick="show('atendente')">Atendente</button><button onclick="show('bar')">Bar</button></nav>
+
+<section id="entrada" class="card"><h2>QR da entrada</h2><img id="qr" width="220" height="220" alt="QR Code"><p>Cliente escaneia, digita o nome e a comanda abre.</p><input id="nome" placeholder="Nome do cliente"><button onclick="abrir()">Abrir minha comanda</button></section>
+
+<section id="cliente" class="card hide"><h2>Minha comanda</h2><div id="minha"></div></section>
+
+<section id="atendente" class="card hide"><h2>Atendente lança pedido</h2><select id="selComanda"></select><div id="produtos"></div></section>
+
+<section id="bar" class="card hide"><h2>Produtos do bar</h2><input id="pNome" placeholder="Produto"><input id="pPreco" type="number" step="0.01" placeholder="Preço"><button onclick="addProduto()">Cadastrar produto</button><div id="listaProdutos"></div><h3>Comandas abertas</h3><div id="abertas"></div></section>
+</main>
+<script>
+let db=JSON.parse(localStorage.getItem('comandaVirtual')||'{"produtos":[{"nome":"Cerveja 600ml","preco":12},{"nome":"Porção de fritas","preco":25},{"nome":"Refrigerante lata","preco":6}],"comandas":[]}');
+let minhaId=new URLSearchParams(location.search).get('comanda')||localStorage.getItem('minhaComanda');
+const money=v=>'R$ '+v.toFixed(2).replace('.',',');
+function save(){localStorage.setItem('comandaVirtual',JSON.stringify(db));render()}
+function show(id){['entrada','cliente','atendente','bar'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!==id));render()}
+function abrir(){let nome=document.getElementById('nome').value.trim();if(!nome)return alert('Digite seu nome');let id='CV-'+Math.random().toString(36).slice(2,6).toUpperCase();db.comandas.push({id,nome,itens:[],aberta:true});minhaId=id;localStorage.setItem('minhaComanda',id);save();show('cliente')}
+function total(c){return c.itens.reduce((s,i)=>s+i.preco*i.qtd,0)}
+function lancar(prod){let id=document.getElementById('selComanda').value;let c=db.comandas.find(x=>x.id===id&&x.aberta);if(!c)return alert('Abra uma comanda primeiro');let i=c.itens.find(x=>x.nome===prod.nome);i?i.qtd++:c.itens.push({...prod,qtd:1});save();alert(prod.nome+' lançado em '+c.nome)}
+function fechar(id){let c=db.comandas.find(x=>x.id===id);c.aberta=false;save();alert('Comanda fechada: '+money(total(c)))}
+function addProduto(){let nome=pNome.value.trim(),preco=parseFloat(pPreco.value);if(!nome||!preco)return alert('Preencha produto e preço');db.produtos.push({nome,preco});pNome.value=pPreco.value='';save()}
+function render(){
+ qr.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(location.href.split('?')[0]);
+ let c=db.comandas.find(x=>x.id===minhaId);
+ minha.innerHTML=c?`<p><b>${c.nome}</b> · ${c.id} · ${c.aberta?'Aberta':'Fechada'}</p>`+(c.itens.map(i=>`<div class="row"><span>${i.qtd}x ${i.nome}</span><b>${money(i.qtd*i.preco)}</b></div>`).join('')||'<p>Nenhum pedido ainda.</p>')+`<p class="total">Total: ${money(total(c))}</p>`+(c.aberta?`<button onclick="fechar('${c.id}')">Fechar e pagar no caixa</button>`:''):'<p>Abra sua comanda na Entrada.</p>';
+ selComanda.innerHTML=db.comandas.filter(x=>x.aberta).map(x=>`<option value="${x.id}">${x.nome} (${x.id})</option>`).join('');
+ produtos.innerHTML=db.produtos.map((p,i)=>`<button class="alt" onclick='lancar(db.produtos[${i}])'>+ ${p.nome} · ${money(p.preco)}</button>`).join('');
+ listaProdutos.innerHTML=db.produtos.map(p=>`<div class="row"><span>${p.nome}</span><b>${money(p.preco)}</b></div>`).join('');
+ abertas.innerHTML=db.comandas.filter(x=>x.aberta).map(x=>`<div class="row"><span>${x.nome} (${x.id})</span><b>${money(total(x))}</b></div>`).join('')||'<p>Nenhuma.</p>';
+}
+render();
+</script></body></html>
