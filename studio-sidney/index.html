@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Studio Sidney, no Eldorado, Contagem: salão de beleza, barbearia e maquiagem num lugar só. Veja serviços e horário e agende pelo WhatsApp.">
+<meta property="og:title" content="Studio Sidney — Beleza, barbearia e maquiagem em Contagem">
+<meta property="og:description" content="Salão de beleza, barbearia e maquiagem no Eldorado, Contagem. Serviços, horário e agendamento pelo WhatsApp.">
+<meta property="og:type" content="website">
+<title>Studio Sidney — Beleza, barbearia e maquiagem em Contagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101410; --panel:#171c17; --panel2:#1e241e; --ink:#f2efe4; --muted:#a8ad9c;
+  --brass:#c9a35f; --brass-light:#e3c98d; --green:#7fae7a; --line:rgba(201,163,95,.22); --line2:rgba(242,239,228,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--brass);color:#1c1608}
+a{color:inherit}
+.wrap{max-width:1140px;margin:auto;padding:0 22px}
+.demo-note{position:relative;z-index:30;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#1c1608;background:linear-gradient(90deg,var(--brass),var(--brass-light),var(--brass));padding:9px 16px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(16,20,16,.86);border-bottom:1px solid var(--line2)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+.mono{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:600;font-size:21px;color:#1c1608;background:radial-gradient(circle at 32% 26%,var(--brass-light),var(--brass));box-shadow:0 12px 28px rgba(201,163,95,.32);flex:none;border:2px solid rgba(227,201,141,.5)}
+.brand b{font-family:'Fraunces',serif;font-weight:600;font-size:21px;line-height:1.05;display:block}
+.brand small{color:var(--muted);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.nav-links{display:flex;gap:28px;font-size:14px;font-weight:700}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--brass-light)}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;border-radius:999px;padding:16px 28px;font-size:15.5px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-brass{background:linear-gradient(140deg,var(--brass-light),var(--brass));color:#1c1608;box-shadow:0 18px 40px rgba(201,163,95,.32)}
+.btn-ghost{border:1.5px solid rgba(242,239,228,.3);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn-sm{padding:12px 21px;font-size:14px}
+/* HERO */
+.hero{position:relative;padding:84px 0 76px;text-align:center;background:
+  radial-gradient(760px 430px at 50% -14%,rgba(201,163,95,.26),transparent 62%),
+  radial-gradient(620px 460px at 6% 34%,rgba(127,174,122,.14),transparent 60%),
+  radial-gradient(620px 460px at 94% 34%,rgba(127,174,122,.12),transparent 60%),
+  linear-gradient(180deg,#131812,var(--bg))}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:12px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--brass-light)}
+.eyebrow::before,.eyebrow::after{content:"";width:38px;height:1.5px;background:var(--brass)}
+h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(48px,8vw,92px);line-height:1.02;margin:26px auto 10px;max-width:900px}
+h1 em{font-style:italic;color:var(--brass-light)}
+.hero-sub{font-size:18.5px;line-height:1.68;color:var(--muted);max-width:620px;margin:20px auto 36px}
+.hero-sub b{color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;margin-top:40px;font-size:14px;color:var(--muted);font-weight:700}
+.hero-meta span{display:inline-flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#5c6350;flex:none}
+.dot.open{background:var(--green);box-shadow:0 0 0 5px rgba(127,174,122,.22)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:980px;margin:60px auto 0;text-align:left}
+.pillar{position:relative;border-radius:26px;padding:36px 32px;overflow:hidden;border:1px solid var(--line2);transition:transform .3s}
+.pillar:hover{transform:translateY(-6px)}
+.pillar.p1{background:linear-gradient(160deg,#2c2118,#1a140e)}
+.pillar.p2{background:linear-gradient(160deg,#1d2a1d,#121a12)}
+.pillar.p3{background:linear-gradient(160deg,#2a1d24,#1a1218)}
+.pillar .icon{font-size:30px;display:block;margin-bottom:18px}
+.pillar h3{font-family:'Fraunces',serif;font-weight:600;font-size:27px;margin-bottom:11px}
+.pillar p{color:var(--muted);line-height:1.65;font-size:15px}
+.pillar a{display:inline-flex;gap:8px;margin-top:22px;font-weight:800;color:var(--brass-light);text-decoration:none;font-size:14.5px}
+/* MARQUEE */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:17px 0;background:rgba(201,163,95,.06)}
+.marquee-track{display:flex;gap:46px;width:max-content;animation:slide 30s linear infinite;font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--brass-light);white-space:nowrap}
+.marquee-track i{color:var(--brass);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:88px 0}
+.sec-head{max-width:660px;margin-bottom:46px}
+.sec-head.center{margin-inline:auto;text-align:center}
+h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(36px,5vw,56px);line-height:1.06;margin:18px 0 16px}
+h2 em{font-style:italic;color:var(--brass-light)}
+.sec-head p{color:var(--muted);font-size:17px;line-height:1.68}
+/* EXPERIENCE */
+.exp{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:stretch}
+.exp-main{position:relative;border-radius:30px;padding:48px 44px;overflow:hidden;background:
+  radial-gradient(520px 340px at 85% -10%,rgba(227,201,141,.4),transparent 60%),
+  linear-gradient(155deg,#3a2c1c,#211809);border:1px solid var(--line)}
+.exp-main h3{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(30px,3.6vw,42px);line-height:1.12;margin-bottom:18px}
+.exp-main h3 em{font-style:italic;color:var(--brass-light)}
+.exp-main p{color:#d8c9ae;line-height:1.72;font-size:16.5px;max-width:460px}
+.exp-main .btn{margin-top:32px}
+.exp-list{display:grid;gap:20px}
+.exp-item{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:26px;padding:32px 34px}
+.exp-item h3{font-size:19px;margin-bottom:10px;display:flex;gap:12px;align-items:center}
+.exp-item p{color:var(--muted);line-height:1.68;font-size:15.5px}
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{border-top:2px solid var(--line);padding-top:28px}
+.step b{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:46px;color:var(--brass);line-height:1}
+.step h3{font-size:19px;margin:15px 0 10px}
+.step p{color:var(--muted);line-height:1.68;font-size:15.5px}
+/* INFO */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.info{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:28px;padding:42px}
+.info h3{font-family:'Fraunces',serif;font-weight:600;font-size:28px;margin-bottom:26px}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px dashed var(--line2);font-size:16px}
+.hours li:last-child{border-bottom:0}
+.hours b{font-weight:800;color:var(--brass-light)}
+.hours .today{color:var(--brass-light)}
+.addr{font-size:20px;line-height:1.62;font-weight:700}
+.info .muted{color:var(--muted);line-height:1.68;margin-top:14px;font-size:15.5px}
+.info .btn{margin-top:28px;margin-right:10px}
+/* FAQ */
+.faq{max-width:840px;margin-inline:auto}
+details{background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:23px 27px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:800;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:'Fraunces',serif;font-size:26px;color:var(--brass);line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);line-height:1.7;margin-top:15px;font-size:15.5px}
+/* FINAL */
+.final{position:relative;text-align:center;padding:108px 22px;background:
+  radial-gradient(720px 420px at 50% -22%,rgba(201,163,95,.38),transparent 62%),
+  linear-gradient(165deg,#241b10,#101410);border-top:1px solid var(--line)}
+.final p{color:var(--muted);max-width:540px;margin:0 auto 36px;line-height:1.7;font-size:17px}
+footer{padding:36px 22px 124px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.75}
+.sticky-cta{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(580px,calc(100% - 28px));z-index:25;display:none}
+.sticky-cta a{display:flex;justify-content:center;gap:10px;background:linear-gradient(140deg,var(--brass-light),var(--brass));color:#1c1608;text-decoration:none;font-weight:900;font-size:16.5px;padding:19px;border-radius:18px;box-shadow:0 22px 48px rgba(0,0,0,.6)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:920px){
+  .pillars,.steps,.info-grid,.exp{grid-template-columns:1fr}
+  .nav-links{display:none}
+  section{padding:64px 0}
+  .hero{padding:56px 0 60px}
+  .sticky-cta{display:block}
+  .info,.exp-main{padding:34px 27px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo-note">Demonstração preparada para o Studio Sidney</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="mono">S</span><span><b>Studio Sidney</b><small>Beleza · Barbearia · Make</small></span></a>
+    <nav class="nav-links"><a href="#servicos">Serviços</a><a href="#experiencia">Experiência</a><a href="#horario">Horário</a><a href="#endereco">Endereço</a></nav>
+    <a class="btn btn-brass btn-sm" href="https://wa.me/5531985762861?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Sidney.">Agendar no WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Eldorado · Contagem</span>
+    <h1>Beleza, barbearia<br>e make <em>num lugar só.</em></h1>
+    <p class="hero-sub">No <b>Studio Sidney</b> você resolve o visual completo sem peregrinar pela cidade: salão de beleza, barbearia e maquiagem, de segunda a sábado, com agendamento direto no WhatsApp.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-brass" href="https://wa.me/5531985762861?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Sidney.">Agendar meu horário →</a>
+      <a class="btn btn-ghost" href="#servicos">Conhecer o studio</a>
+    </div>
+    <div class="hero-meta">
+      <span><i class="dot" id="openDot"></i><span id="openText">Confira o horário abaixo</span></span>
+      <span>📍 Av. José Faria da Rocha, 6069, loja 6 — Eldorado</span>
+      <span>◷ Seg a sáb 9h–19h</span>
+    </div>
+
+    <div class="pillars" id="servicos">
+      <article class="pillar p1 reveal">
+        <span class="icon">✂️</span>
+        <h3>Salão de beleza</h3>
+        <p>Cuidado completo com o cabelo para você sair do studio com o visual renovado e pronto para a semana.</p>
+        <a href="https://wa.me/5531985762861?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20sal%C3%A3o.">Agendar salão →</a>
+      </article>
+      <article class="pillar p2 reveal">
+        <span class="icon">🪒</span>
+        <h3>Barbearia</h3>
+        <p>Corte e barba com acabamento de respeito: alinhado para o trabalho, para o fim de semana e para a foto.</p>
+        <a href="https://wa.me/5531985762861?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20barbearia.">Agendar barbearia →</a>
+      </article>
+      <article class="pillar p3 reveal">
+        <span class="icon">💄</span>
+        <h3>Maquiagem</h3>
+        <p>Make para festa, evento ou ensaio: produção pensada para o seu rosto, sua roupa e a luz do lugar.</p>
+        <a href="https://wa.me/5531985762861?text=Oi!%20Quero%20agendar%20uma%20maquiagem.">Agendar maquiagem →</a>
+      </article>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="letter-spacing:.26em">A experiência</span>
+      <h2>Um studio, <em>três cuidados</em></h2>
+      <p>Em vez de um lugar para o cabelo, outro para a barba e outro para a make, o Studio Sidney concentra tudo — para você, para ele e para o dia do evento.</p>
+    </div>
+    <div class="exp">
+      <div class="exp-main reveal">
+        <h3>Chegue como está.<br><em>Saia pronto.</em></h3>
+        <p>Agende pelo WhatsApp dizendo o que você precisa — salão, barbearia ou maquiagem — e o studio confirma o melhor horário de segunda a sábado, das 9h às 19h.</p>
+        <a class="btn btn-brass" href="https://wa.me/5531985762861?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Sidney.">Chamar no WhatsApp →</a>
+      </div>
+      <div class="exp-list">
+        <div class="exp-item reveal"><h3>🗓️ Segunda a sábado</h3><p>Atendimento das 9h às 19h, seis dias por semana — inclusive no sábado, para resolver o visual antes do compromisso.</p></div>
+        <div class="exp-item reveal"><h3>📍 No coração do Eldorado</h3><p>Av. José Faria da Rocha, 6069, loja 6: endereço fácil de achar e de indicar para quem vem junto.</p></div>
+        <div class="exp-item reveal"><h3>💬 Agendamento direto</h3><p>Sem formulário e sem espera em fila de aplicativo: você chama no WhatsApp e combina direto com o studio.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Agendar é <em>simples assim</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><b>1</b><h3>Chame no WhatsApp</h3><p>Diga o serviço: salão, barbearia ou maquiagem — e o dia que funciona para você.</p></div>
+      <div class="step reveal"><b>2</b><h3>Confirme o horário</h3><p>O studio confirma o melhor momento entre 9h e 19h, de segunda a sábado.</p></div>
+      <div class="step reveal"><b>3</b><h3>Chegue e saia pronto</h3><p>Loja 6 do nº 6069, no Eldorado. Visual resolvido num lugar só.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="horario" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Horário e endereço</span>
+      <h2>Quando e <em>onde</em></h2>
+    </div>
+    <div class="info-grid">
+      <div class="info reveal">
+        <h3>Horário de funcionamento</h3>
+        <ul class="hours" id="hoursList">
+          <li data-day="1"><span>Segunda a sábado</span><b>9h às 19h</b></li>
+          <li data-day="0"><span>Domingo</span><b>Fechado</b></li>
+        </ul>
+        <p class="muted" id="openText2">Horário público do studio — confirme no WhatsApp em feriados.</p>
+      </div>
+      <div class="info reveal" id="endereco">
+        <h3>Onde fica</h3>
+        <p class="addr">Av. José Faria da Rocha, 6069, loja 6<br>Eldorado — Contagem/MG</p>
+        <p class="muted">Agendamento pelo WhatsApp do studio, de segunda a sábado, das 9h às 19h.</p>
+        <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Studio+Sidney+Av.+Jos%C3%A9+Faria+da+Rocha+6069+Eldorado+Contagem+MG">Abrir no mapa ↗</a>
+        <a class="btn btn-brass" href="https://wa.me/5531985762861?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Sidney.">Agendar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2>Antes de <em>agendar</em></h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Preciso agendar ou posso só chegar?</summary><p>Agendar pelo WhatsApp garante o seu horário e evita espera, principalmente no sábado. Chame e combine o melhor momento entre 9h e 19h.</p></details>
+      <details class="reveal"><summary>O studio atende homem e mulher?</summary><p>Sim: salão de beleza e maquiagem de um lado, barbearia do outro — o visual da família inteira pode ser resolvido no mesmo endereço.</p></details>
+      <details class="reveal"><summary>Como sei os valores?</summary><p>Os valores são confirmados no WhatsApp conforme o serviço escolhido. Conte o que você precisa e o studio responde com valor e horário disponível.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <span class="eyebrow">Seu visual, resolvido</span>
+  <h2>Pronto para sair<br><em>do studio renovado?</em></h2>
+  <p>Chame o Studio Sidney no WhatsApp e garanta seu horário de segunda a sábado, das 9h às 19h, no Eldorado.</p>
+  <a class="btn btn-brass" href="https://wa.me/5531985762861?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Sidney.">Agendar no WhatsApp →</a>
+</div>
+</main>
+
+<footer>
+  Studio Sidney · Av. José Faria da Rocha, 6069, loja 6 — Eldorado, Contagem/MG<br>
+  Demonstração sem compromisso, feita com dados públicos do negócio. Serviços, valores e horários devem ser confirmados com o studio.
+</footer>
+
+<div class="sticky-cta"><a href="https://wa.me/5531985762861?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Sidney.">Agendar no WhatsApp →</a></div>
+
+<script>
+(function(){var items=['Salão de beleza','Barbearia','Maquiagem','Segunda a sábado','Eldorado — Contagem'];
+var html=items.concat(items).map(function(t){return '<span>'+t+'</span><i>✦</i>'}).join('');
+document.getElementById('mq').innerHTML=html+html;})();
+(function(){
+  var schedule={0:null,1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,19]};
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+  var day=now.getDay(), h=now.getHours()+now.getMinutes()/60, s=schedule[day];
+  var open=!!s&&h>=s[0]&&h<s[1];
+  var txt=open?('Aberto agora · fecha às '+s[1]+'h'):'Fechado agora · veja o horário';
+  document.getElementById('openText').textContent=txt;
+  document.getElementById('openText2').textContent=txt+'. Horário público do studio — confirme no WhatsApp em feriados.';
+  if(open)document.getElementById('openDot').classList.add('open');
+  document.querySelectorAll('#hoursList li').forEach(function(li){
+    var d=+li.dataset.day;
+    if(d===day||(d===1&&day>=1&&day<=6))li.classList.add('today');
+  });
+})();
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});})();
+</script>
+</body>
+</html>
